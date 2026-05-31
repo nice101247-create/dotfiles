@@ -1,0 +1,80 @@
+{
+    // ==========================================================================
+    // 1. GLOBAL SETTINGS (ตั้งค่าแถบสถานะหลัก)
+    // ==========================================================================
+    "layer": "top",      // กำหนดให้อยู่ชั้นบนสุดของหน้าจอ
+    "position": "top",   // วางตำแหน่งไว้ที่ขอบบนของจอ
+    "height": 40,        // ความสูงของตัวแถบ Waybar
+    "spacing": 4,        // ระยะห่างระหว่างแต่ละโมดูล
+
+    // การจัดเรียงกลุ่มโมดูล ซ้าย / กลาง / ขวา
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "memory", "pulseaudio", "network", "hyprland/language"],
+
+    // ==========================================================================
+    // 2. MODULES CONFIGURATIONS (ตั้งค่ารายละเอียดแต่ละโมดูล)
+    // ==========================================================================
+
+    // ระบบหน้าจอและพื้นที่ทำงาน (แก้ไขเรื่องจุดงอกเรียบร้อย)
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "all-outputs": true,
+        "active-only": false,
+        "on-click": "activate",          // คลิกแล้วให้สลับหน้าต่าง (ช่วยกระตุ้นสถานะ)
+        "persistent-workspaces": { 
+            "HDMI-A-1": [1, 2, 3, 4, 5]  // ผูกเลขหน้าจอเข้ากับชื่อ Monitor หลักของคุณโดยตรง (อิงตาม hyprctl ยิ่งแม่นยำ)
+        }        
+    },
+
+    // ส่วนแสดงชื่อโปรแกรม/หน้าต่างที่กำลังใช้งานอยู่
+    "hyprland/window": {
+        "format": "󱂬 {}",
+        "max-length": 30     // จำกัดความยาวตัวอักษรไม่ให้เกิน 30 ตัวเพื่อไม่ให้เบียดโมดูลอื่น
+    },
+
+    // วันที่และนาฬิกา
+    "clock": {
+        "format": "{:%d/%m/%Y | %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>" // แสดงปฏิทินเมื่อเอาเมาส์ไปชี้
+    },
+
+    // ไอคอนแอปพลิเคชันที่รันเบื้องหลัง (System Tray)
+    "tray": { 
+        "spacing": 10 
+    },
+
+    // โมดูลแสดงการทำงานของหน่วยความจำ (RAM)
+    "memory": { 
+        "interval":10,
+	"format": " {percentage}%" 
+    },
+
+    // ระบบควบคุมระดับเสียง (PulseAudio)
+    "pulseaudio": {
+        "interval": 5,
+	"format": "{icon} {volume}%",
+        "format-muted": " Muted",
+        "format-icons": { 
+            "default": ["", "", ""] 
+        },
+        "on-click": "pkill pavucontrol || pavucontrol",                     // คลิกซ้ายเพื่อเปิด/ปิดหน้าต่างปรับเสียง
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"       // คลิกขวาเพื่อเปิด/ปิดเสียงด่วน (Mute)
+    },
+
+    // ระบบจัดการเครือข่ายและอินเทอร์เน็ต (Network)
+    "network": {
+        "format-ethernet": "󰈀 LAN",
+        "format-disconnected": "⚠ Disconnected",
+        "on-click": "pkill nm-connection || nm-connection-editor",          // คลิกซ้ายเพื่อตั้งค่าอินเทอร์เน็ต
+        "on-click-right": "networkmanager_dmenu"                            // คลิกขวาเปิดเมนูเสริมผ่าน Rofi
+    },
+
+    // ระบบแสดงภาษาแป้นพิมพ์
+    "hyprland/language": {
+        "format": "  {}",
+        "format-en": "EN",
+        "format-th": "TH",
+        "on-click": "hyprctl switchxkblayout all next"                     // คลิกที่ตัวอักษรเพื่อสลับภาษาได้ด้วยเมาส์
+    }
+}

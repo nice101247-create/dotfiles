@@ -1,0 +1,85 @@
+/* ==========================================================================
+   1. GLOBAL STYLE (สไตล์พื้นฐานของระบบบาร์ทั้งหมด)
+   ========================================================================== */
+* { 
+    font-family: "Noto Sans", "Symbols Nerd Font"; 
+    font-size: 15px; 
+    border: none; 
+    border-radius: 12px; 
+}
+
+/* แถบพื้นหลังหลักของ Waybar */
+window#waybar {
+    background-color: rgba(10, 10, 10, 0.45); 
+    color: #e0e0e0;
+    margin: 8px 12px; 
+    min-height: 40px; 
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   2. WORKSPACES SYSTEM (ระบบปุ่มหน้าจอ 1-5 เวอร์ชันสยบบั๊ก)
+   ========================================================================== */
+/* ตั้งค่าปุ่มทั้งหมดให้เป็นแบบมีแอปไว้ก่อน (สว่างปานกลาง มีกล่องบางๆ) */
+#workspaces button {
+    padding: 0px 16px;
+    color: #cccccc;                   /* สีเทาสว่าง */
+    margin: 6px 4px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.06); 
+    border: 1px solid rgba(255, 255, 255, 0.10); 
+    transition: all 0.15s ease;        
+}
+
+/* [ระดับ 3] บังคับเฉพาะหน้าจอที่ "ว่างเปล่าจริงๆ" (Empty) ให้มืดลงและซ่อนขอบ */
+#workspaces button.empty {
+    color: #666666;                   /* สีเทาเข้มจางๆ */
+    background-color: transparent;    
+    border: 1px solid transparent;    
+}
+
+/* [ระดับ 1] หน้าจอที่กำลังโฟกัสใช้งานอยู่ (Active) - เด่นที่สุด */
+#workspaces button.active,
+#workspaces button.focused {
+    color: #ffffff;                   /* ตัวเลขขาวบริสุทธิ์ */
+    background-color: rgba(255, 255, 255, 0.18); /* ไฮไลท์สว่างชัด */
+    border: 1px solid rgba(255, 255, 255, 0.20); 
+}
+
+/* เอฟเฟกต์ตอนเอาเมาส์ไปชี้ (Hover) */
+#workspaces button:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* ==========================================================================
+   3. SYSTEM MODULES (กลุ่มโมดูลแสดงสถานะเครื่องและฮาร์ดแวร์)
+   ========================================================================== */
+/* กล่องสถานะทั่วไป (เช่น CPU, RAM, GPU, Network, เสียง) */
+#window, #tray, #cpu, #memory, #custom-gpu, #network, #pulseaudio, #language {
+    padding: 0 16px; 
+    margin: 6px 4px; 
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 14px; 
+    color: #d1d1d1;
+}
+
+/* แสดงชื่อหน้าต่างโปรแกรมที่กำลังใช้งานอยู่ */
+#window { 
+    color: #888888; 
+}
+
+/* ส่วนแสดงไอคอนระบบของแอปที่รันเบื้องหลัง (System Tray) */
+#tray { 
+    background-color: rgba(255, 255, 255, 0.03); 
+}
+
+/* โมดูลนาฬิกาและเวลา */
+#clock {
+    padding: 0 20px; 
+    font-weight: bold; 
+    font-size: 15px; 
+    color: #ffffff;
+    background-color: transparent;
+}

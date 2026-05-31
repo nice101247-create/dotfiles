@@ -1,0 +1,65 @@
+configuration {
+    modi: "drun";
+    font: "Noto Sans 11";
+    show-icons: true;
+    icon-theme: "Papirus";
+    drun-display-format: "{name}";
+    disable-history: false;
+    sidebar-mode: false;
+}
+
+@theme "/dev/null"
+
+* {
+    bg: #141414e6;       /* สีพื้นหลังเทาดำทึบ 90% แมตช์กับ Waybar */
+    fg: #ffffff;
+    accent: #38bdf8;   /* สีฟ้าไฮไลต์ */
+    button: #262626;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    transparency: "real";
+    background-color: @bg;
+    text-color: @fg;
+    border: 0px;
+    border-radius: 15px; /* โค้งมนเข้ามุมพอดี */
+    width: 35%;          /* ขนาดหน้าต่าง */
+    padding: 20px;
+}
+
+entry {
+    background-color: @button;
+    padding: 12px;
+    border-radius: 10px;
+    placeholder: " ค้นหาแอป...";
+    placeholder-color: #666666;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+    margin: 15px 0px 0px 0px;
+}
+
+element {
+    padding: 8px;
+    border-radius: 8px;
+}
+
+element normal active {
+    text-color: @accent;
+}
+
+element selected normal {
+    background-color: @accent;
+    text-color: #141414; /* เวลาเลือกให้ตัวหนังสือกลายเป็นสีมืด */
+}
+
+element-icon {
+    size: 24px;
+    margin: 0px 10px 0px 0px;
+}
